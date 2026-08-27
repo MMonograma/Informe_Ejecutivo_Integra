@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informe Ejecutivo de Gestión · Proyecto Integra</title>
+<style>
+  :root {
+    --deep: #0b2545;
+    --mid: #134074;
+    --sky: #2a6fb0;
+    --turq: #028090;
+    --turq-light: #00a896;
+    --paper: #f4f7fb;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --ink-soft: #475569;
+    --line: #cbd5e1;
+    --line-light: #e2e8f0;
+    --amber: #b45309;
+    --amber-bg: #fef3c7;
+    --red: #b91c1c;
+    --red-bg: #fee2e2;
+    --green: #15803d;
+    --green-bg: #dcfce7;
+    --shadow: 0 4px 14px rgba(11, 37, 69, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.5;
+    font-size: 15px;
+  }
+
+  /* Top Action Bar (hidden in print) */
+  .action-bar {
+    background: #081a32;
+    color: #e2e8f0;
+    padding: 10px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+
+  .action-bar .brand {
+    font-weight: 600;
+    color: #64dfdf;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .action-bar .btn-print {
+    background: #028090;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+    text-decoration: none;
+  }
+
+  .action-bar .btn-print:hover {
+    background: #00a896;
+    transform: translateY(-1px);
+  }
+
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+  }
+
+  /* ===== HEADER / MASTHEAD ===== */
+  header.mast {
+    background: linear-gradient(135deg, #0b2545 0%, #134074 58%, #1e5a9a 100%);
+    color: #f8fafc;
+    padding: 44px 0 36px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 24px;
+    border-bottom: 3px solid #028090;
+  }
+
+  header.mast::after {
+    content: "";
+    position: absolute;
+    right: -100px;
+    top: -100px;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    pointer-events: none;
+  }
+
+  header.mast::before {
+    content: "";
+    position: absolute;
+    right: -30px;
+    top: -30px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+  }
+
+  .mast-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 12px;
+    color: #48cae4;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  h1.title {
+    font-size: 2.2rem;
+    margin: 0 0 10px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    color: #ffffff;
+    line-height: 1.2;
+    max-width: 820px;
+  }
+
+  h1.title em {
+    font-style: normal;
+    color: #64dfdf;
+  }
+
+  .subtitle {
+    font-size: 0.98rem;
+    color: #e2e8f0;
+    max-width: 780px;
+    margin-bottom: 22px;
+    line-height: 1.45;
+  }
+
+  .meta-row {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    padding-top: 16px;
+  }
+
+  .meta-item {
+    border-left: 3px solid #48cae4;
+    padding-left: 10px;
+  }
+
+  .meta-item .label {
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #93c5fd;
+    font-size: 10.5px;
+    margin-bottom: 2px;
+  }
+
+  .meta-item .val {
+    font-size: 14px;
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  /* ===== SECTIONS ===== */
+  section {
+    padding: 24px 0 12px;
+  }
+
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    border-bottom: 2px solid var(--deep);
+    padding-bottom: 8px;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .sec-num {
+    font-weight: 700;
+    color: #ffffff;
+    background: var(--deep);
+    border-radius: 5px;
+    padding: 3px 9px;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+  }
+
+  h2.sec-title {
+    font-size: 1.35rem;
+    margin: 0;
+    color: var(--deep);
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+
+  p.lead {
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    margin: 0 0 16px;
+    max-width: 800px;
+  }
+
+  /* ===== RESUMEN EJECUTIVO ===== */
+  .exec-text p {
+    margin: 0 0 14px;
+    color: #1e293b;
+    font-size: 0.96rem;
+    line-height: 1.55;
+  }
+
+  .exec-text p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ===== KPI CARDS ===== */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin: 12px 0 20px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .kpi-card {
+    background: var(--card);
+    border-radius: 8px;
+    padding: 16px 14px;
+    border: 1px solid var(--line-light);
+    border-top: 3.5px solid var(--sky);
+    box-shadow: var(--shadow);
+  }
+
+  .kpi-card .num {
+    font-family: 'Georgia', serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--deep);
+    line-height: 1.1;
+  }
+
+  .kpi-card .num small {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    font-weight: 400;
+  }
+
+  .kpi-card .lbl {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 5px;
+    line-height: 1.35;
+    min-height: 34px;
+  }
+
+  .kpi-card .foot {
+    font-size: 11.5px;
+    color: var(--sky);
+    margin-top: 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* Progress rows */
+  .metrics-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 12px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .sub-sec-title {
+    color: var(--deep);
+    font-size: 14px;
+    margin: 0 0 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--line-light);
+    padding-bottom: 4px;
+  }
+
+  .prog-row {
+    display: grid;
+    grid-template-columns: 210px 1fr 50px;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+
+  .prog-name {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .prog-bar-bg {
+    background: #e2e8f0;
+    border-radius: 10px;
+    height: 12px;
+    overflow: hidden;
+  }
+
+  .prog-bar-fill {
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient(90deg, var(--mid), var(--sky));
+  }
+
+  .prog-pct {
+    text-align: right;
+    font-weight: 700;
+    color: var(--deep);
+    font-size: 13px;
+  }
+
+  .callout {
+    background: #f0f7ff;
+    border-left: 4px solid var(--sky);
+    border-radius: 6px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: #1e3a8a;
+    margin-top: 16px;
+    line-height: 1.45;
+    box-shadow: var(--shadow);
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .callout strong {
+    color: var(--deep);
+  }
+
+  /* ===== EJES ESTRATEGICOS ===== */
+  .eje {
+    background: var(--card);
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    margin-bottom: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .eje-head {
+    background: linear-gradient(90deg, #0b2545, #134074);
+    color: #fff;
+    padding: 12px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .eje-head h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.1px;
+  }
+
+  .status-pill {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 10px;
+    border-radius: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .status-done {
+    background: #dcfce7;
+    color: #15803d;
+  }
+
+  .status-progress {
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  .status-open {
+    background: #fee2e2;
+    color: #b91c1c;
+  }
+
+  .eje-body {
+    padding: 16px 18px;
+  }
+
+  .eje-obj {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--line-light);
+    line-height: 1.45;
+  }
+
+  .eje-obj b {
+    color: var(--deep);
+  }
+
+  .sub-h {
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--sky);
+    font-weight: 700;
+    margin: 14px 0 6px;
+    border-bottom: 1px solid #edf2f7;
+    padding-bottom: 3px;
+  }
+
+  .milestones {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .milestones li {
+    font-size: 13.5px;
+    color: #334155;
+    padding: 5px 0 5px 16px;
+    position: relative;
+    border-bottom: 1px solid #f1f5f9;
+    line-height: 1.45;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .milestones li:last-child {
+    border-bottom: none;
+  }
+
+  .milestones li::before {
+    content: "▪";
+    color: #028090;
+    position: absolute;
+    left: 0;
+    top: 3px;
+    font-size: 13px;
+  }
+
+  .milestones .dt {
+    font-weight: 700;
+    color: var(--mid);
+    margin-right: 6px;
+    font-size: 13px;
+  }
+
+  .deliverables {
+    margin-top: 12px;
+    font-size: 12.5px;
+  }
+
+  .deliverables .tag {
+    display: inline-block;
+    background: #f1f5f9;
+    color: var(--mid);
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 3px 9px;
+    margin: 2px 5px 2px 0;
+    font-weight: 600;
+  }
+
+  /* ===== RISK TABLE ===== */
+  .table-responsive {
+    overflow-x: auto;
+  }
+
+  table.risk {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: var(--card);
+    box-shadow: var(--shadow);
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    margin-top: 8px;
+    margin-bottom: 12px;
+  }
+
+  table.risk thead {
+    display: table-header-group;
+  }
+
+  table.risk th {
+    background: var(--deep);
+    color: #ffffff;
+    text-align: left;
+    padding: 10px 12px;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+  }
+
+  table.risk td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line-light);
+    vertical-align: top;
+    color: #1e293b;
+    line-height: 1.4;
+  }
+
+  table.risk tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  table.risk tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+
+  table.risk tr:last-child td {
+    border-bottom: none;
+  }
+
+  .sev {
+    font-weight: 700;
+    padding: 2.5px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    white-space: nowrap;
+    display: inline-block;
+  }
+
+  .sev-alto {
+    background: var(--red-bg);
+    color: var(--red);
+  }
+
+  .sev-medio {
+    background: var(--amber-bg);
+    color: var(--amber);
+  }
+
+  .sev-critico {
+    background: var(--red);
+    color: #ffffff;
+  }
+
+  .est {
+    font-weight: 700;
+    font-size: 11.5px;
+  }
+
+  .est-resuelto {
+    color: var(--green);
+  }
+
+  .est-abierto {
+    color: var(--red);
+  }
+
+  .est-curso {
+    color: var(--amber);
+  }
+
+  /* ===== NEXT STEPS ===== */
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0;
+    counter-reset: step;
+  }
+
+  .steps li {
+    counter-increment: step;
+    background: var(--card);
+    border-radius: 6px;
+    padding: 10px 16px 10px 46px;
+    margin-bottom: 8px;
+    border: 1px solid var(--line-light);
+    box-shadow: var(--shadow);
+    position: relative;
+    font-size: 13.5px;
+    color: #1e293b;
+    line-height: 1.4;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--mid);
+    color: #fff;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 12px;
+  }
+
+  .steps li b {
+    color: var(--deep);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    font-size: 12px;
+    color: var(--ink-soft);
+    text-align: center;
+    padding: 24px 0 8px;
+    border-top: 1px solid var(--line);
+    margin-top: 24px;
+    line-height: 1.5;
+  }
+
+  /* Responsive for Mobile */
+  @media (max-width: 768px) {
+    .kpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .metrics-two-col {
+      grid-template-columns: 1fr;
+    }
+    .prog-row {
+      grid-template-columns: 140px 1fr 40px;
+    }
+    h1.title {
+      font-size: 1.65rem;
+    }
+    .meta-row {
+      gap: 12px;
+    }
+  }
+
+  /* ===== STRICT PRINT MEDIA STYLES ===== */
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 8mm 10mm 8mm 10mm;
+    }
+
+    body {
+      background: #ffffff;
+      font-size: 8.2pt;
+      line-height: 1.38;
+    }
+
+    .action-bar {
+      display: none !important;
+    }
+
+    .wrap {
+      max-width: 100%;
+      padding: 0;
+    }
+
+    .page {
+      width: 100%;
+      height: 281mm;
+      max-height: 281mm;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .page:last-child {
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+      font-size: 6.8pt;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .page-header .org {
+      font-weight: 700;
+      color: var(--mid);
+    }
+
+    .page-header .doc-title {
+      color: var(--sky);
+    }
+
+    .page-footer {
+      margin-top: auto;
+      border-top: 1px solid var(--line-light);
+      padding-top: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 6.6pt;
+      color: var(--ink-soft);
+    }
+
+    .page-footer .source {
+      color: var(--ink-soft);
+    }
+
+    .page-footer .pg-num {
+      font-weight: 700;
+      color: var(--deep);
+      background: #e2e8f0;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    header.mast {
+      padding: 16px 20px 13px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    h1.title {
+      font-size: 14.5pt;
+      margin-bottom: 3px;
+    }
+
+    .subtitle {
+      font-size: 7.8pt;
+      margin-bottom: 8px;
+    }
+
+    .meta-row {
+      padding-top: 6px;
+      font-size: 7.2pt;
+      gap: 12px;
+    }
+
+    .meta-item .label {
+      font-size: 6.2pt;
+    }
+
+    .meta-item .val {
+      font-size: 7.6pt;
+    }
+
+    section {
+      padding: 0;
+      margin-bottom: 8px;
+    }
+
+    .sec-head {
+      margin-bottom: 6px;
+      padding-bottom: 3px;
+    }
+
+    .sec-num {
+      padding: 1px 5px;
+      font-size: 6.8pt;
+    }
+
+    h2.sec-title {
+      font-size: 10.2pt;
+    }
+
+    p.lead {
+      font-size: 7.8pt;
+      margin-bottom: 6px;
+    }
+
+    .exec-text p {
+      margin-bottom: 5px;
+      font-size: 8pt;
+      line-height: 1.36;
+      text-align: justify;
+    }
+
+    .kpi-grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin: 5px 0 8px;
+    }
+
+    .kpi-card {
+      padding: 7px 9px;
+    }
+
+    .kpi-card .num {
+      font-size: 13.5pt;
+    }
+
+    .kpi-card .num small {
+      font-size: 8pt;
+    }
+
+    .kpi-card .lbl {
+      font-size: 6.6pt;
+      min-height: 22px;
+    }
+
+    .kpi-card .foot {
+      font-size: 6.2pt;
+      margin-top: 3px;
+    }
+
+    .metrics-two-col {
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .sub-sec-title {
+      font-size: 7.8pt;
+      margin-bottom: 5px;
+    }
+
+    .prog-row {
+      grid-template-columns: 140px 1fr 42px;
+      gap: 5px;
+      margin: 3px 0;
+      font-size: 7.1pt;
+    }
+
+    .prog-bar-bg {
+      height: 7px;
+    }
+
+    .prog-pct {
+      font-size: 7pt;
+    }
+
+    .callout {
+      padding: 5px 8px;
+      font-size: 7.1pt;
+      margin-top: 6px;
+      line-height: 1.28;
+    }
+
+    .eje {
+      margin-bottom: 7px;
+    }
+
+    .eje-head {
+      padding: 4.5px 10px;
+    }
+
+    .eje-head h3 {
+      font-size: 8.4pt;
+    }
+
+    .status-pill {
+      font-size: 6.2pt;
+      padding: 1.5px 6px;
+    }
+
+    .eje-body {
+      padding: 5.5px 10px 7px;
+    }
+
+    .eje-obj {
+      font-size: 7.3pt;
+      margin-bottom: 4.5px;
+      padding-bottom: 3.5px;
+      line-height: 1.26;
+    }
+
+    .sub-h {
+      font-size: 6.9pt;
+      margin: 5px 0 2px;
+    }
+
+    .milestones li {
+      font-size: 7.2pt;
+      padding: 1.8px 0 1.8px 10px;
+      line-height: 1.26;
+    }
+
+    .milestones li::before {
+      font-size: 7pt;
+    }
+
+    .milestones .dt {
+      font-size: 7pt;
+      margin-right: 3.5px;
+    }
+
+    .deliverables {
+      margin-top: 4.5px;
+      font-size: 6.5pt;
+    }
+
+    .deliverables .tag {
+      padding: 1px 5px;
+      margin: 1px 2px 1px 0;
+    }
+
+    table.risk {
+      font-size: 7pt;
+      margin-top: 3px;
+      margin-bottom: 5px;
+    }
+
+    table.risk th {
+      padding: 4.5px 6px;
+      font-size: 6.5pt;
+    }
+
+    table.risk td {
+      padding: 4px 6px;
+      line-height: 1.25;
+    }
+
+    .sev {
+      padding: 1px 4.5px;
+      font-size: 6.1pt;
+    }
+
+    .est {
+      font-size: 6.4pt;
+    }
+
+    .steps {
+      margin-top: 4px;
+    }
+
+    .steps li {
+      padding: 4px 8px 4px 28px;
+      margin-bottom: 3.5px;
+      font-size: 7.1pt;
+      line-height: 1.26;
+    }
+
+    .steps li::before {
+      left: 7px;
+      top: 4.5px;
+      transform: none;
+      width: 15px;
+      height: 15px;
+      font-size: 6.4pt;
+    }
+
+    .final-footer {
+      font-size: 6.4pt;
+      padding: 4px 0 0;
+      margin-top: 4px;
+      line-height: 1.25;
+    }
+
+    footer {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Navigation & Print Actions (Web only) -->
+<div class="action-bar">
+  <div class="brand">
+    <span>🏛️</span>
+    <span>Tribunal de Cuentas de La Pampa · Proyecto Integra</span>
+  </div>
+  <div style="display:flex; gap:10px; align-items:center;">
+    <button class="btn-print" onclick="window.print()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+      Imprimir / Guardar en PDF
+    </button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ==================== PAGE 1 ==================== -->
+  <div class="page" id="page-1">
+    <!-- MASTHEAD -->
+    <header class="mast">
+      <div class="mast-inner">
+        <div class="eyebrow">Tribunal de Cuentas de la Provincia de La Pampa · Sistemas / Análisis Funcional</div>
+        <h1 class="title">Informe Ejecutivo de Gestión — Proyecto <em>Integra</em></h1>
+        <div class="subtitle">Síntesis institucional del seguimiento diario de implementación, pruebas de usuario (UAT) y despliegue funcional del nuevo sistema de gestión legal-administrativa.</div>
+        <div class="meta-row">
+          <div class="meta-item"><span class="label">Período relevado</span><span class="val">01/07/2026 – 25/08/2026</span></div>
+          <div class="meta-item"><span class="label">Jornadas registradas</span><span class="val">37</span></div>
+          <div class="meta-item"><span class="label">Fuentes</span><span class="val">Odoo · Google Drive · Integra · Sistema Actual de Expedientes</span></div>
+          <div class="meta-item"><span class="label">Destinatarios</span><span class="val">Presidencia y Vocalías</span></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. RESUMEN EJECUTIVO -->
+    <section>
+      <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">Resumen Ejecutivo</h2></div>
+      <div class="exec-text">
+        <p>Entre el <b>1° de julio</b> y el <b>25 de agosto de 2026</b>, el equipo de Sistemas / Análisis Funcional condujo el proceso de <b>Pruebas de Aceptación de Usuario (UAT)</b> del Proyecto Integra sobre sus principales módulos: Expedientes (Altas y Caratulación, Juicio de Cuenta), Organismos y Cuentas, Multas, Sueldos y Notificaciones Electrónicas. El trabajo combinó relevamiento normativo, definición funcional, pruebas guiadas con las Salas I y II, capacitación por isla y coordinación permanente con el equipo de Desarrollo.</p>
+        <p>El período se documentó en <b>37 jornadas</b> continuas, con un registro sistemático de pruebas realizadas, errores detectados, correcciones verificadas y definiciones pendientes. Se destaca la incorporación progresiva de las islas de trabajo del Tribunal al entorno de prueba (Educación, Habilitaciones (Sala II), Jefatura de Sala I y II), presentaciones institucionales, y una capacidad de respuesta técnica que resolvió múltiples hallazgos <b>dentro de la misma jornada</b> de detección.</p>
+        <p>Los nudos críticos de mayor impacto legal-funcional detectados —el recálculo indebido de vencimientos y el texto fijo del Informe Definitivo, entre otros— fueron elevados, documentados con casos testigo y, en su mayoría, corregidos y verificados en el ambiente de pruebas. Persisten definiciones que requerirán definiciones normativas y de gestión antes del pase a producción que serán derivadas a las áreas correspondientes.</p>
+      </div>
+    </section>
+
+    <!-- 2. TABLERO DE METRICAS CLAVE -->
+    <section>
+      <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">Tablero de Métricas Clave</h2></div>
+      <p class="lead">Indicadores construidos a partir de la frecuencia y el contenido de los registros diarios. No sustituyen un time-tracking formal.</p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="num">37<small>/ 37</small></div>
+          <div class="lbl">Jornadas de trabajo documentadas en el período (100% de continuidad de registro)</div>
+          <div class="foot">01/07 → 25/08/2026</div>
+        </div>
+        <div class="kpi-card" style="border-top-color:var(--turq);">
+          <div class="num">34<small>/ 37</small></div>
+          <div class="lbl">Jornadas con pruebas funcionales ejecutadas y documentadas</div>
+          <div class="foot">92% de cobertura de pruebas</div>
+        </div>
+        <div class="kpi-card" style="border-top-color:var(--amber);">
+          <div class="num">28<small>+18</small></div>
+          <div class="lbl">Jornadas con hallazgos propios del equipo (28) y con reportes de agentes externos (18)</div>
+          <div class="foot">Trazabilidad dual de calidad</div>
+        </div>
+        <div class="kpi-card" style="border-top-color:var(--green);">
+          <div class="num">21<small>/ 28</small></div>
+          <div class="lbl">Jornadas con correcciones verificadas sobre jornadas con hallazgos (tasa de cierre)</div>
+          <div class="foot">75% de resolución confirmada</div>
+        </div>
+      </div>
+
+      <div class="metrics-two-col">
+        <div>
+          <div class="sub-sec-title">Cumplimiento por dimensión de seguimiento</div>
+          <div class="prog-row">
+            <div class="prog-name">Pruebas documentadas</div>
+            <div class="prog-bar-bg"><div class="prog-bar-fill" style="width:92%;"></div></div>
+            <div class="prog-pct">92%</div>
+          </div>
+          <div class="prog-row">
+            <div class="prog-name">Hallazgos con cierre verificado</div>
+            <div class="prog-bar-bg"><div class="prog-bar-fill" style="width:75%;"></div></div>
+            <div class="prog-pct">75%</div>
+          </div>
+          <div class="prog-row">
+            <div class="prog-name">Resolución en la misma jornada*</div>
+            <div class="prog-bar-bg"><div class="prog-bar-fill" style="width:14%;"></div></div>
+            <div class="prog-pct">≥5 casos</div>
+          </div>
+          <div class="prog-row">
+            <div class="prog-name">Jornadas con pendientes abiertos</div>
+            <div class="prog-bar-bg"><div class="prog-bar-fill" style="width:100%; background:linear-gradient(90deg,var(--amber),#f2c46b);"></div></div>
+            <div class="prog-pct">100%</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="sub-sec-title">Distribución estimada del esfuerzo por eje de trabajo</div>
+          <div class="prog-row"><div class="prog-name">Expedientes (alta / clasificación)</div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:92%;"></div></div><div class="prog-pct">92%</div></div>
+          <div class="prog-row"><div class="prog-name">Personal (Licencias / Asistencia)</div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:78%;"></div></div><div class="prog-pct">78%</div></div>
+          <div class="prog-row"><div class="prog-name">Migración y depuración de datos</div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:46%;"></div></div><div class="prog-pct">46%</div></div>
+          <div class="prog-row"><div class="prog-name">Notificaciones (electrónicas y cédulas)</div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:41%;"></div></div><div class="prog-pct">41%</div></div>
+          <div class="prog-row"><div class="prog-name">Catálogos, organismos y cuentas</div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:32%;"></div></div><div class="prog-pct">32%</div></div>
+          <div class="prog-row"><div class="prog-name">Juicio de Cuentas (Relatoría)</div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:30%;"></div></div><div class="prog-pct">30%</div></div>
+          <div class="prog-row"><div class="prog-name">Capacitación por islas</div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:30%;"></div></div><div class="prog-pct">30%</div></div>
+          <div class="prog-row"><div class="prog-name">Subsidios (PE / PL)</div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:27%;"></div></div><div class="prog-pct">27%</div></div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Nota de lectura:</strong> el 100% de jornadas con pendientes abiertos es esperable y saludable en un ciclo de UAT activo: refleja backlog vivo, no incumplimiento. * Se documentan explícitamente al menos 5 hallazgos —incluyendo un bloqueo crítico del circuito de Multas (21/08) y el desbloqueo del expediente 77022/2026 (24/08)— detectados y corregidos dentro de la misma jornada; probablemente existan más casos no rotulados de forma explícita en el texto fuente.
+      </div>
+    </section>
+
+    <!-- Page 1 Footer (Print only) -->
+    <div class="page-footer">
+      <span class="source">Tribunal de Cuentas de la Provincia de La Pampa · Sistemas / Análisis Funcional</span>
+      <span class="pg-num">Página 1 de 4</span>
+    </div>
+  </div>
+
+
+  <!-- ==================== PAGE 2 ==================== -->
+  <div class="page" id="page-2">
+    <!-- Running Header (Print only) -->
+    <div class="page-header">
+      <span class="org">Tribunal de Cuentas de la Provincia de La Pampa · Proyecto Integra</span>
+      <span class="doc-title">Informe Ejecutivo de Gestión · Avance por Eje Estratégico (I)</span>
+    </div>
+
+    <!-- 3. AVANCE POR EJE ESTRATEGICO (PARTE 1) -->
+    <section>
+      <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">Avance por Eje Estratégico</h2></div>
+
+      <!-- EJE 1 -->
+      <div class="eje">
+        <div class="eje-head">
+          <h3>Expedientes — Alta, Clasificación y Migración</h3>
+          <span class="status-pill status-progress">En pruebas avanzadas</span>
+        </div>
+        <div class="eje-body">
+          <div class="eje-obj"><b>Objetivo:</b> unificar el alta de expedientes Externos, Internos y del Tribunal bajo un modelo único de clasificación, con numeración automática, control de duplicados y migración depurada del legacy.</div>
+          <ul class="milestones">
+            <li><span class="dt">01/07</span>Inicio formal de UAT de Expedientes; proyecto Odoo creado con guion de pruebas por módulo y roles.</li>
+            <li><span class="dt">21/07 – 27/07</span>Backfill de clasificación ejecutado sobre <b>134.654 expedientes</b> (Externo 56.329 · Interno 49.887 · Tribunal 2.637 · a revisar 1.309, luego reducido a 21).</li>
+            <li><span class="dt">31/07</span>Rediseño del formulario de alta: secciones con encabezados y campos buscables por texto.</li>
+            <li><span class="dt">11/08 – 13/08</span>Definido y desplegado el control de altas duplicadas por cuenta/período/organismo (modalidad de aviso, no bloqueante).</li>
+            <li><span class="dt">24/08</span>Corregida la falla que permitía guardar expedientes Internos sin cuenta, período ni organismo; control de duplicados aún pendiente en modo edición.</li>
+          </ul>
+          <div class="deliverables">
+            <span class="tag">Banco de Pruebas Mesa de Entradas (51 casos)</span>
+            <span class="tag">Plan Estratégico de Pruebas v1.0</span>
+            <span class="tag">Backfill de 134.654 expedientes</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- EJE 2 -->
+      <div class="eje">
+        <div class="eje-head">
+          <h3>Personal — Licencias, Asistencia y Legajo Digital</h3>
+          <span class="status-pill status-progress">En validación funcional</span>
+        </div>
+        <div class="eje-body">
+          <div class="eje-obj"><b>Objetivo:</b> digitalizar el padrón, la trayectoria laboral, el motor de licencias por artículo del estatuto, la asistencia con reloj biométrico y el legajo digital, con tablero de control en tiempo real.</div>
+          <ul class="milestones">
+            <li><span class="dt">01/07</span>Apertura del módulo; entrega de informe a Secretaría con apreciación positiva.</li>
+            <li><span class="dt">05/08 – 06/08</span>Manual de uso de <b>Personal</b> elaborado; reunión de capacitación con Secretaría/Despacho para explicar el funcionamiento del módulo en INTEGRA.</li>
+            <li><span class="dt">07/08 – 19/08</span>Congelamiento del saldo de licencias corregido sobre <b>7.577</b> registros históricos; incorporado el quinto estado del tablero ("licencia pedida, pendiente de resolución").</li>
+            <li><span class="dt">19/08 – 20/08</span>Corregido el Tablero de presencia en vivo (fichada vs. licencia) e implementado el informe diario general de fichadas con exportación a Excel para Secretaría.</li>
+            <li><span class="dt">25/08</span>Franquicia de 30 minutos, mochila de deuda y pantalla de autorización de salidas desplegadas para el usuario Despacho.</li>
+          </ul>
+          <div class="deliverables">
+            <span class="tag">UAT Personal (35 casos)</span>
+            <span class="tag">Autogestión del legajo</span>
+            <span class="tag">Motor de licencias por estatuto</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- EJE 3 -->
+      <div class="eje">
+        <div class="eje-head">
+          <h3>Capacitación por Islas</h3>
+          <span class="status-pill status-done">Rollout iniciado</span>
+        </div>
+        <div class="eje-body">
+          <div class="eje-obj"><b>Objetivo:</b> transferir el uso operativo del sistema a las islas y sectores del Tribunal mediante manuales por sector, capacitación presencial y pruebas sobre expedientes reales.</div>
+          <ul class="milestones">
+            <li><span class="dt">20/07</span>Guía de seguimiento de pruebas de Mesa de Entradas en ocho bloques; identidad visual institucional solicitada.</li>
+            <li><span class="dt">03/08 – 04/08</span>Manual de uso de <b>Mesa de Entradas</b> elaborado y entregado en la reunión con Mesa de Entradas Física y Virtual, caratulando expedientes en vivo.</li>
+            <li><span class="dt">05/08 – 06/08</span>Manuales de la <b>Isla Educación</b> y de <b>Personal</b> elaborados; publicado el índice de manuales de INTEGRA con las guías vigentes y en preparación.</li>
+            <li><span class="dt">07/08 – 10/08</span>Presentación e inicio de pruebas con la <b>Isla Educación</b> (2.376 expedientes en 45 cuentas).</li>
+            <li><span class="dt">11/08</span>Manual del área <b>Habilitación</b> elaborado y publicado.</li>
+            <li><span class="dt">12/08</span>Presentación e inicio de pruebas con la <b>Isla Habilitaciones</b> (Sala II), con muy buen recibimiento.</li>
+            <li><span class="dt">13/08</span>Recepción y verificación de pruebas de la mesa Habilitaciones/Jefatura (Sala 2), verificadas contra el sistema y elevadas a Desarrollo.</li>
+            <li><span class="dt">18/08</span>Guía de uso publicada para la <b>isla Salud</b>.</li>
+            <li><span class="dt">19/08</span>Seguimiento por correo electrónico de las áreas que no operan en Odoo (Despacho/Personal, Mesa de Entradas Virtual y física): se enviaron manual de uso, accesos y circuito de reporte. A la fecha, Mesa de Entradas Virtual no había dado respuesta, Mesa de Entradas física reportó dificultades de tiempo por el volumen de trabajo del área, y Despacho/Personal accedió a la plataforma sin realizar pruebas.</li>
+          </ul>
+          <div class="deliverables">
+            <span class="tag">4 islas incorporadas</span>
+            <span class="tag">6 manuales publicados</span>
+            <span class="tag">Índice de manuales INTEGRA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 2 Footer (Print only) -->
+    <div class="page-footer">
+      <span class="source">Tribunal de Cuentas de la Provincia de La Pampa · Sistemas / Análisis Funcional</span>
+      <span class="pg-num">Página 2 de 4</span>
+    </div>
+  </div>
+
+
+  <!-- ==================== PAGE 3 ==================== -->
+  <div class="page" id="page-3">
+    <!-- Running Header (Print only) -->
+    <div class="page-header">
+      <span class="org">Tribunal de Cuentas de la Provincia de La Pampa · Proyecto Integra</span>
+      <span class="doc-title">Informe Ejecutivo de Gestión · Avance por Eje Estratégico (II)</span>
+    </div>
+
+    <!-- 3. AVANCE POR EJE ESTRATEGICO (PARTE 2) -->
+    <section>
+      <!-- EJE 4 -->
+      <div class="eje">
+        <div class="eje-head">
+          <h3>Subsidios (Poder Ejecutivo / Poder Legislativo)</h3>
+          <span class="status-pill status-progress">Rediseño desplegado</span>
+        </div>
+        <div class="eje-body">
+          <div class="eje-obj"><b>Objetivo:</b> unificar el alta de subsidios bajo una pantalla única con selección de tipo, cálculo automático de vencimientos y trazabilidad de responsables y beneficiarios.</div>
+          <ul class="milestones">
+            <li><span class="dt">04/08</span>Relevamiento en vivo del circuito PE; primeros otorgamientos reales cargados en el ambiente de prueba.</li>
+            <li><span class="dt">05/08</span>Definiciones cerradas: eliminación del campo "Origen", tipo de rendición, documentación por pase en PDF.</li>
+            <li><span class="dt">20/08</span>"+ Nuevo Subsidio" desplegado como alta unificada (PE/PL), reemplazando "Cargar otorgamiento (PE)"; importación CSV de Cámara separada.</li>
+          </ul>
+          <div class="deliverables">
+            <span class="tag">Alta unificada PE/PL</span>
+            <span class="tag">Listado definitivo de Tipo de Rendición</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- EJE 5 -->
+      <div class="eje">
+        <div class="eje-head">
+          <h3>Juicio de Cuentas (Relatoría), Multas y Organismos/Cuentas</h3>
+          <span class="status-pill status-progress">Hallazgos críticos resueltos</span>
+        </div>
+        <div class="eje-body">
+          <div class="eje-obj"><b>Objetivo:</b> asegurar la integridad del circuito Informe de Relator → Pedido de Antecedentes → Informe Valorativo → Informe Definitivo → Sentencia, su articulación con el circuito de Multas por período no rendido (PnR), y el ordenamiento del catálogo de Organismos y Cuentas heredado de la migración.</div>
+
+          <div class="sub-h">Circuito de informes y Multas</div>
+          <ul class="milestones">
+            <li><span class="dt">11/08 – 14/08</span>16 mejoras desplegadas sobre el circuito de informes (controles de fecha, numeración, moneda, leyendas automáticas).</li>
+            <li><span class="dt">19/08</span>Corregido el <b>Informe Definitivo con texto fijo en plantilla</b> (hallazgo de impacto alto: el PDF podía contradecir el resultado de la sentencia).</li>
+            <li><span class="dt">20/08 – 21/08</span>Especificación de Multas/PnR cerrada con Desarrollo; corregido en la misma jornada un bloqueo crítico que permitía generar la multa antes de vencido el plazo de intimación.</li>
+            <li><span class="dt">24/08</span>Desbloqueado el mismo día el expediente 77022/2026 (Sala I), en deadlock entre Informe de Relator e Informe Definitivo.</li>
+          </ul>
+
+          <div class="sub-h">Ordenamiento de Organismos y Cuentas</div>
+          <ul class="milestones">
+            <li><span class="dt">11/08</span>Definido con las Salas el abordaje del listado de 103 reparticiones cargadas dos o tres veces durante la migración, priorizando los casos de alto volumen (Tesorería General, Jefatura de Policía, Depto. de Subsidios y Rendiciones, Ministerio de la Producción).</li>
+            <li><span class="dt">12/08</span>Recorrida completa de la planilla de organismos duplicados (grupos #1 a #103) y análisis cruzado por API: 85 grupos mixtos, 22 con todas las copias dadas de baja, 18 con todas vigentes, y una familia de ~51 grupos "Establecimiento Asistencial" con desfase sistemático de importación. Devolución detallada de observaciones a Desarrollo.</li>
+            <li><span class="dt">13/08</span>Registrada la discrepancia de conteo entre criterios de agrupación (103 grupos / 110 organismos según la planilla vs. 125 grupos / 259 organismos por nombre normalizado), pendiente de unificación.</li>
+            <li><span class="dt">14/08</span>Entregada a Desarrollo la lista actualizada de organismos y cuentas que rinden en Sala I, con el criterio de ocultar los no vigentes sin retirarlos de los expedientes en trámite que ya los usan.</li>
+            <li><span class="dt">18/08</span>Aplicado el ocultamiento de organismos no vigentes en los desplegables de Sala I (como ya regía para las cuentas); 84 de 91 cuentas de Sala I confirmadas vigentes. Documento de respuestas a las definiciones de la reunión de Sala II del 18/08 puesto a disposición del equipo, incluyendo el criterio de organismos y cuentas.</li>
+            <li><span class="dt">20/08</span>Alta, clasificación y ordenamiento de Organismos y Cuentas de Sala II a la espera de que la Sala remita sus definiciones.</li>
+            <li><span class="dt">25/08</span>Cerradas con Desarrollo las dudas de cuentas de Sala I y Sala II: confirmada la cuenta combinada de Contaduría (20.085/1-20.084/4); corregidas 5 cuentas inexistentes en el sistema; entregado el universo de cuentas vigentes de Sala II (591); confirmadas 1.524 de 1.525 organismos con jurisdicción cargada; resuelto el criterio para los 22 grupos con todas las copias dadas de baja (ocultarlos por posibles expedientes activos); y definido que la pertenencia a Sala se resuelve por organismo/habilitación, no por la cuenta — a revalidar en la reunión con las Jefas.</li>
+          </ul>
+
+          <div class="deliverables">
+            <span class="tag">Especificación de Multas cerrada</span>
+            <span class="tag">Requerimiento R2 (intimaciones) implementado</span>
+            <span class="tag">591 cuentas vigentes Sala II relevadas</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- EJE 6 -->
+      <div class="eje" style="margin-bottom: 0;">
+        <div class="eje-head">
+          <h3>Notificaciones Electrónicas y Firma Digital</h3>
+          <span class="status-pill status-progress">Ola 1 cerrada · Ola 2 en diseño</span>
+        </div>
+        <div class="eje-body">
+          <div class="eje-obj"><b>Objetivo:</b> reemplazar el circuito papel/Domicilio Electrónico por un modelo único de notificación digital con cómputo confiable de plazos, y habilitar la firma digital de documentos del Tribunal.</div>
+          <ul class="milestones">
+            <li><span class="dt">03/08</span>Informe completo de Notificaciones entregado (diagnóstico de tres circuitos, propuesta de régimen electrónico y hoja de ruta).</li>
+            <li><span class="dt">06/08</span>Documento de Firma Digital: dos mecanismos identificados (certificado de aplicación / firma remota) y plan por fases.</li>
+          </ul>
+
+          <div class="sub-h">Ola 1 — Campaña de Constitución de Domicilio Electrónico (cerrada a nivel funcional)</div>
+          <ul class="milestones">
+            <li><span class="dt">20/08</span>Desplegado en pruebas: cédula diligenciable (nombre y domicilio del responsable, plazo en días), Centro de notificaciones depurado (se ocultaron ~14.577 intimaciones migradas sin datos, sin borrarlas), Cédulas con vínculo y búsqueda por expediente, y buscador por responsable/expediente en el Centro.</li>
+            <li><span class="dt">20/08</span>Consulta de alcance planteada a Notificaciones: si la declaración jurada de la campaña debe pedir también las cuentas por las que rinde cada responsable, para completar el vínculo cuenta–responsable.</li>
+            <li><span class="dt">24/08 – 25/08</span>Regla R2 de intimaciones por período no rendido implementada de forma completa en el ambiente de prueba, vinculada a esta ola.</li>
+          </ul>
+          <div class="callout" style="margin-top:4px; margin-bottom:4px; padding:3.5px 7px;">Resta, fuera de lo funcional: la decisión del Tribunal sobre la campaña en territorio y la firma de la normativa correspondiente, y la subida de la cédula al sitio web.</div>
+
+          <div class="sub-h">Ola 2 — En diseño, a construir</div>
+          <ul class="milestones">
+            <li>El área "Notificaciones" como destino de pase dirigido; el acto único de notificar; el cierre automático del expediente al volver la última cédula, con posibilidad de retrotraer; la suspensión del plazo durante el diligenciamiento; y el aviso a la Sala cuando el vencimiento cambia por una carga posterior.</li>
+            <li>La validación de identidad contra RENAPER queda fuera de esta primera etapa, con el diseño ya preparado para incorporarla.</li>
+          </ul>
+
+          <div class="sub-h">Firma Digital</div>
+          <ul class="milestones">
+            <li><span class="dt">24/08 – 25/08</span>Certificado de Firma Digital autorizado a gestionar por el Tribunal (según TDEC); documento suscripto por la autoridad y definiciones técnicas del CSR en curso.</li>
+          </ul>
+
+          <div class="deliverables">
+            <span class="tag">Ola 1 cerrada funcionalmente</span>
+            <span class="tag">Regla R2 implementada</span>
+            <span class="tag">Ola 2 en diseño</span>
+            <span class="tag">Firma Digital — fase de definición</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 3 Footer (Print only) -->
+    <div class="page-footer">
+      <span class="source">Tribunal de Cuentas de la Provincia de La Pampa · Sistemas / Análisis Funcional</span>
+      <span class="pg-num">Página 3 de 4</span>
+    </div>
+  </div>
+
+
+  <!-- ==================== PAGE 4 ==================== -->
+  <div class="page" id="page-4">
+    <!-- Running Header (Print only) -->
+    <div class="page-header">
+      <span class="org">Tribunal de Cuentas de la Provincia de La Pampa · Proyecto Integra</span>
+      <span class="doc-title">Informe Ejecutivo de Gestión · Riesgos, Próximos Pasos y Fuentes</span>
+    </div>
+
+    <!-- 4. GESTION DE RIESGOS -->
+    <section>
+      <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">Gestión de Riesgos, Nudos Críticos y Soluciones</h2></div>
+      <p class="lead">Hallazgos de mayor impacto funcional o legal detectados durante el período, con su acción correctiva y estado al 25/08/2026.</p>
+
+      <div class="table-responsive">
+        <table class="risk">
+          <thead>
+            <tr>
+              <th style="width:24%;">Hallazgo</th>
+              <th style="width:11%;">Severidad</th>
+              <th style="width:41%;">Acción correctiva</th>
+              <th style="width:12%;">Estado</th>
+              <th style="width:12%;">Fecha</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>"Vencimiento falso":</b> el sistema recalculaba el vencimiento con cada acto en lugar de contarlo desde el ingreso del expediente.</td>
+              <td><span class="sev sev-alto">Alto</span></td>
+              <td>Reportado por Sala II con impacto normativo (art. 30, Decreto Ley 513/69); sobre 1.043 expedientes 2026, solo 518 conservaban los 90 días desde el ingreso. Elevado a definición conjunta con Asesoría Legal.</td>
+              <td><span class="est est-abierto">Abierto</span></td>
+              <td>19/08</td>
+            </tr>
+            <tr>
+              <td><b>Informe Definitivo con texto de plantilla fijo:</b> el PDF podía afirmar lo contrario del resultado real de la sentencia.</td>
+              <td><span class="sev sev-alto">Alto</span></td>
+              <td>Se retiró el texto fijo; los campos Visto/Considerando/Resulta pasan a ser editables y cargados por Asesoría. Se corrigieron los definitivos ya emitidos.</td>
+              <td><span class="est est-resuelto">Resuelto</span></td>
+              <td>19/08</td>
+            </tr>
+            <tr>
+              <td><b>Multas:</b> botón "Generar multa (PnR)" habilitado antes de vencido el plazo de intimación (rompía la regla R6).</td>
+              <td><span class="sev sev-critico">Crítico</span></td>
+              <td>Bloqueo del botón hasta el vencimiento del plazo, validado en frontend y backend. Detectado y corregido en la misma jornada.</td>
+              <td><span class="est est-resuelto">Resuelto</span></td>
+              <td>21/08</td>
+            </tr>
+            <tr>
+              <td><b>Deadlock del expediente 77022/2026 (Sala I)</b> entre Informe de Relator e Informe Definitivo, por control indebido sobre un definitivo anulado.</td>
+              <td><span class="sev sev-alto">Alto</span></td>
+              <td>Corregido el control y restauradas manualmente las líneas de saldo faltantes. Se cerraron además dos correcciones de fondo del circuito. Resuelto en la misma jornada.</td>
+              <td><span class="est est-resuelto">Resuelto</span></td>
+              <td>24/08</td>
+            </tr>
+            <tr>
+              <td><b>Control de altas duplicadas</b> (cuenta + período + organismo) operativo en el alta pero no en la edición de expedientes.</td>
+              <td><span class="sev sev-medio">Medio</span></td>
+              <td>Corrección en curso; el control ya opera en el alta. Persiste el riesgo de duplicado vía edición.</td>
+              <td><span class="est est-curso">En curso</span></td>
+              <td>24/08</td>
+            </tr>
+            <tr>
+              <td><b>Definición contradictoria del traslado de saldo del Informe de Relator</b> (Opción A: saldo consolidado vs. Opción B: concepto por concepto).</td>
+              <td><span class="sev sev-medio">Medio</span></td>
+              <td>Análisis técnico de Desarrollo recomienda la Opción B por respaldo en datos históricos; decisión final queda en manos de Jefas y Coordinadoras.</td>
+              <td><span class="est est-abierto">Abierto</span></td>
+              <td>25/08</td>
+            </tr>
+            <tr>
+              <td><b>Organismos con reparticiones duplicadas por migración</b> (discrepancia de conteo entre criterios de agrupación).</td>
+              <td><span class="sev sev-medio">Medio</span></td>
+              <td>Depuración por grupos con foco en organismos de alto volumen (Tesorería General, Jefatura de Policía, DPV); pendiente de unificación del criterio de conteo.</td>
+              <td><span class="est est-curso">En curso</span></td>
+              <td>12/08 – 14/08</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. PROXIMOS PASOS -->
+    <section>
+      <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">Próximos Pasos y Recomendaciones Estratégicas</h2></div>
+      <p class="lead">Líneas de acción prioritarias identificadas a partir de los pendientes registrados en las últimas jornadas del período (18/08 – 25/08).</p>
+
+      <ol class="steps">
+        <li><b>Definir el criterio de traslado de saldo del Informe de Relator</b> (Opción A vs. B) con Jefas y Coordinadoras: es un bloqueante directo para cerrar el circuito de Relatoría.</li>
+        <li><b>Probar y ejecutar el recálculo del vencimiento desde la fecha de ingreso del expediente</b>: el origen normativo de los 90 días ya está resuelto; resta la prueba y puesta en producción del nuevo cómputo (que los actos que suspenden o amplían el plazo lo modifiquen de forma explícita y que generar un documento no altere la fecha de vencimiento).</li>
+        <li><b>Extender el control de duplicados de expedientes a la edición</b>, no solo al alta, para cerrar la brecha de integridad identificada el 24/08.</li>
+        <li><b>Avanzar con Firma Digital</b>: formalizar el documento suscripto por la autoridad y las definiciones técnicas del CSR, ya autorizado a gestionar por el Tribunal.</li>
+        <li><b>Completar la Ola 1 de Notificaciones Electrónicas</b>: la campaña de constitución de domicilio electrónico ya está cerrada a nivel funcional; resta la decisión del Tribunal sobre la campaña en territorio, la firma de la normativa y la subida de la cédula al sitio web.</li>
+        <li><b>Modelar la asignación de Sala por organismo/habilitación</b>, incluyendo la eventual división de División Primera y Segunda por islas, a validar en la próxima reunión con las Jefas.</li>
+        <li><b>Trasladar a Desarrollo e implementar en el sistema las definiciones de asistencia de Personal</b>, ya cerradas por Secretaría y RRHH (duración de la jornada, criterio de franquicia y condonación).</li>
+      </ol>
+    </section>
+
+    <!-- FINAL FOOTER (Print only) -->
+    <div class="final-footer">
+      Informe elaborado a partir del Registro Diario · Proyecto Integra (37 jornadas, 01/07/2026 – 25/08/2026).<br>
+      Fuentes: Odoo (proyectos UAT Expedientes, Integra-Personal, UAT Personal; canales Interno Sistemas, Expedientes, Personal, Senior, Sueldos) y Google Drive (Carpeta compartida Gonza-Marie).<br>
+      Documento preparado para Presidencia y Vocalías del Tribunal de Cuentas de la Provincia de La Pampa.
+    </div>
+
+    <!-- Page 4 Footer (Print only) -->
+    <div class="page-footer">
+      <span class="source">Tribunal de Cuentas de la Provincia de La Pampa · Sistemas / Análisis Funcional</span>
+      <span class="pg-num">Página 4 de 4</span>
+    </div>
+  </div>
+
+  <!-- Web Footer -->
+  <footer>
+    Informe elaborado a partir del Registro Diario · Proyecto Integra (37 jornadas, 01/07/2026 – 25/08/2026).<br>
+    Fuentes: Odoo (proyectos UAT Expedientes, Integra-Personal, UAT Personal; canales Interno Sistemas, Expedientes, Personal, Senior, Sueldos) y Google Drive (Carpeta compartida Gonza-Marie).<br>
+    Documento preparado para Presidencia y Vocalías del Tribunal de Cuentas de la Provincia de La Pampa.
+  </footer>
+
+</div>
+
+</body>
+</html>
